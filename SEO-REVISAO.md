@@ -1,10 +1,13 @@
-# Revisão antes de publicar
-
-- Branch de trabalho: otimizacao-seo. Não publicar sem aprovação.
-- URL de referência: https://achilesmeloadvocacia.github.io/. Confirmar que não existe domínio próprio ativo preferencial.
-- A página de teste foi substituída por página noindex; não bloqueada no robots.txt para permitir leitura da diretiva.
-- Formulários Web3Forms e tags GTM/Ads das landing pages foram retirados nesta proposta em favor de links diretos. Validar se há campanhas ou fluxos ativos dependentes deles antes do merge.
-- Os eventos whatsapp_click e phone_click são preparados localmente, sem transmissão. Para mensuração real, confirmar ID GA4, estratégia de consentimento, política e configurações de eventos; não inserir identificadores fictícios.
-- Confirmar fatos biográficos, inscrição, escopo geográfico e adequação ética; validar conteúdo jurídico e política de privacidade com o responsável. Revisar política de retenção e fornecedores reais.
-- Conferir visual em celular e desktop, links de contato, status HTTP e Lighthouse após preview. Não enviar dados reais em testes.
-- Após publicação, verificar Search Console, enviar sitemap.xml, inspecionar URLs e solicitar indexação. Usar UTM no link do perfil Google, se desejado.
+# Homologação — versão 2
+## Publicação condicionada à aprovação
+- Confirmar inscrição ativa, ausência de incompatibilidade/impedimento (Lei 8.906/94, arts. 27–30), denominação profissional e títulos. CED art. 44 §2º e art. 46 justificam retirada de cargos atuais/pretéritos da publicidade; não implicam conclusão sobre a situação profissional.
+- Confirmar domínio definitivo, canais, política real de retenção, fornecedores e tratamentos de dados. Não há GA4, Ads ou GTM ativos nesta proposta. Web3Forms substituído por contato direto; validar eventual dependência de campanhas antes de merge. Não testar enviando dados reais.
+- Confirmar aprovação editorial pelo titular e exatidão das fontes. Não publicar sem revisão do responsável. Nenhum conteúdo usa casos reais de clientes.
+- Referências: https://www.oab.org.br/leisnormas/legislacao/provimentos/205-2021 ; https://www.oab.org.br/leisnormas/legislacao/resolucoes/02-2015 ; https://planalto.gov.br/ccivil_03/leis/l8906.htm ; https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia_orientativo_cookies_e_protecao_de_dados_pessoais
+## Homologação visual local (Windows)
+1. Baixe o ZIP da branch otimizacao-seo (não main) e extraia.
+2. Abra PowerShell na pasta extraída que contém index.html. Execute: py -m http.server 8000 --bind 127.0.0.1
+3. Abra http://127.0.0.1:8000/ no navegador. Não abra HTML por file://, pois há caminhos absolutos.
+4. Teste desktop e celular pelo F12, Ctrl+Shift+M: 360, 390, 768 e 1440 px. Confira menu, teclado/Tab/Escape, contraste, rolagem, fotos, botões, páginas, fontes e links. Não envie mensagens nem faça ligações durante teste.
+5. Execute Lighthouse para mobile e desktop no navegador, e confira console/rede. Resultados precisam ser aferidos, não presumidos.
+6. Após aprovação e merge autorizado, testar URLs publicadas e enviar sitemap no Search Console. Registrar métricas. A indexação não é garantida.

@@ -1,2 +1,2 @@
-/* First-party, in-memory event hooks. No external tracker is loaded. */
-document.addEventListener('click',function(e){const a=e.target.closest('a[href]');if(!a)return;const href=a.getAttribute('href');const event=href.startsWith('https://wa.me/')?'whatsapp_click':href.startsWith('tel:')?'phone_click':null;if(event){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:event,page_path:location.pathname});}},true);
+/* Local event hooks only; no storage or network transmission. */
+document.addEventListener('click',function(e){const a=e.target instanceof Element?e.target.closest('a[href]'):null;if(!a)return;const href=a.getAttribute('href')||'';const event=href.startsWith('https://wa.me/')?'whatsapp_click':href.startsWith('tel:')?'phone_click':null;if(event){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:event,page_path:location.pathname});}},true);
