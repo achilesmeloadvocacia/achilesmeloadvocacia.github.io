@@ -12,3 +12,9 @@
 4. Teste desktop e celular pelo F12, Ctrl+Shift+M: 360, 390, 768 e 1440 px. Confira menu, teclado/Tab/Escape, contraste, rolagem, fotos, botões, páginas, fontes e links. Não envie mensagens nem faça ligações durante teste.
 5. Execute Lighthouse para mobile e desktop no navegador, e confira console/rede. Resultados precisam ser aferidos, não presumidos.
 6. Após aprovação e merge autorizado, testar URLs publicadas e enviar sitemap no Search Console. Registrar métricas. A indexação não é garantida.
+
+## Testes automatizados da versão de homologação
+- Corrigidos os riscos de menu sobreposto, fotografia oculta no celular, contraste do rodapé e quebras de conteúdo em telas estreitas.
+- `tools/homologacao.py` verifica as 18 URLs do sitemap em quatro resoluções (72 combinações), bloqueia requisições externas e salva capturas e relatório. Nenhum contato real é enviado.
+- Workflow de teste restrito à branch otimizacao-seo, sem permissões de publicação, produz relatórios de navegador e Lighthouse. Confirmar execução e resultados em Actions; a criação do workflow não significa aprovação.
+- Para rodar localmente: `py -m pip install playwright==1.51.1`, `py -m playwright install chromium`, `py tools/homologacao.py`. Capturas e relatório em relatorio-homologacao/. Não adicionar esses arquivos de saída ao site.
