@@ -1,4 +1,5 @@
-# Homologação — versão 2
+# Homologação — versão 3
+- Linguagem revisada para público não jurídico; termos de pesquisa e referências legais preservados. Revisar visualmente a versão 3 após baixar.
 ## Publicação condicionada à aprovação
 - Confirmar inscrição ativa, ausência de incompatibilidade/impedimento (Lei 8.906/94, arts. 27–30), denominação profissional e títulos. CED art. 44 §2º e art. 46 justificam retirada de cargos atuais/pretéritos da publicidade; não implicam conclusão sobre a situação profissional.
 - Confirmar domínio definitivo, canais, política real de retenção, fornecedores e tratamentos de dados. Não há GA4, Ads ou GTM ativos nesta proposta. Web3Forms substituído por contato direto; validar eventual dependência de campanhas antes de merge. Não testar enviando dados reais.
