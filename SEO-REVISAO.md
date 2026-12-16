@@ -24,3 +24,5 @@
 - Home: serviços antes da biografia, currículo integral preservado, identificação junto à fotografia original, novos ícones SVG, etapa de atendimento, botões claros, sem promessas. Foto sem filtro escuro e com cantos arredondados.
 - O CSS compartilhado aplica a nova identidade às páginas internas. Logo positiva na home, logo original preservada nos arquivos e metadados. A foto original JPEG (~91 KiB) permanece até conversão WebP verificável; não inventar fotografia nem referência a arquivo inexistente.
 - Workflow fixado em Ubuntu 24.04, após falha de suporte do Playwright no Ubuntu 26.04. Testar novamente e conferir capturas. Não publicar antes de aprovação.
+
+- Imagens originais convertidas para WebP: retrato-480.webp (13492 bytes), retrato-800.webp (33006 bytes), logo-claro.webp (13420 bytes), logo-dourado.webp (27616 bytes). Fotografias originais preservadas. Logo positiva comum às páginas, dourada no rodapé; sem manipulação de aparência do retrato. Identificação profissional antecipada no celular e barra de WhatsApp oculta quando o botão principal estiver visível.

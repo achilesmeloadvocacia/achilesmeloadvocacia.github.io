@@ -29,16 +29,15 @@
 <nav class="home-nav" aria-label="Menu principal">
   <div class="nav-container">
     <div class="nav-logo">
-      <a class="brand" href="/" aria-label="Achiles Melo Advocacia, início"><img src="/imagens/LogoHorizontal_AchilesMelo_RGB_PB%20POSITIVO.png" alt="Achiles Melo Advocacia" width="210" height="52"></a>
+      <a class="brand" href="/" aria-label="Achiles Melo Advocacia, início"><img src="/imagens/logo-claro.webp" alt="Achiles Melo Advocacia" width="600" height="131"></a>
     </div>
     <div class="nav-links">
       <a href="#advogado">Sobre o advogado</a>
       <a href="#atuacao">Áreas de atuação</a><a href="/artigos/">Artigos</a>
       <a href="#atendimento">Como funciona</a>
-      <a href="#contato">Contato</a>
-    </div>
+      </div>
     <div class="nav-right">
-      <a href="https://wa.me/5511913473579?text=Olá,%20Dr.%20Achiles.%20Gostaria%20de%20agendar%20uma%20consulta%20jurídica." class="nav-cta" target="_blank" rel="noopener">Contato</a>
+      <a href="https://wa.me/5511913473579?text=Olá,%20Dr.%20Achiles.%20Gostaria%20de%20agendar%20uma%20consulta%20jurídica." class="nav-cta" target="_blank" rel="noopener">WhatsApp</a>
       <button type="button" class="nav-menu-btn" aria-label="Abrir Menu" id="menuBtn" aria-controls="mobileMenu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -62,14 +61,14 @@
       <div class="hero-eyebrow">Advocacia em Mogi das Cruzes</div>
       <h1 class="hero-h1">Advocacia em Direito de Trânsito e Direito Digital</h1>
       <p class="hero-desc">Orientação jurídica em casos de multas de trânsito, suspensão da CNH, bloqueio de redes sociais e fraudes bancárias.</p>
-      <div class="hero-actions">
+      <p class="mobile-identity">José Achiles Melo · OAB/SP 494.216</p><div class="hero-actions">
         <a href="https://wa.me/5511913473579?text=Olá,%20Dr.%20Achiles.%20Gostaria%20de%20agendar%20uma%20consulta%20jurídica." target="_blank" rel="noopener" class="btn-primary">Contato pelo WhatsApp</a>
         <a href="#atuacao" class="btn-outline">Áreas de atuação</a>
       </div>
       <p class="hero-location">Atendimento online em todo o Brasil e presencial, com horário marcado, em Mogi das Cruzes e região.</p>
     </div>
     <div class="hero-image-wrapper fade-in">
-      <figure class="hero-portrait"><img src="/imagens/advogado-home.jpeg" class="hero-image" fetchpriority="high" decoding="async" alt="José Achiles Donizetti de Melo Filho"><figcaption><strong>José Achiles Donizetti de Melo Filho</strong><span>OAB/SP 494.216 · Pós-graduado em Direito Público Aplicado</span></figcaption></figure>
+      <figure class="hero-portrait"><img src="/imagens/retrato-480.webp" srcset="/imagens/retrato-480.webp 480w, /imagens/retrato-800.webp 800w" sizes="(max-width: 520px) 244px, (max-width: 760px) 280px, 370px" width="800" height="800" class="hero-image" fetchpriority="high" decoding="async" alt="José Achiles Donizetti de Melo Filho"><figcaption><strong>José Achiles Donizetti de Melo Filho</strong><span>OAB/SP 494.216 · Pós-graduado em Direito Público Aplicado</span></figcaption></figure>
     </div>
   </div>
 </header>
@@ -222,7 +221,7 @@
 <footer>
   <div class="footer-container">
     <div class="footer-brand">
-      <img src="/imagens/LogoHorizontal_AchilesMelo_RGB_DOURADO.png" alt="Achiles Melo Advocacia" loading="lazy" decoding="async">
+      <img src="/imagens/logo-dourado.webp" alt="Achiles Melo Advocacia" width="600" height="131" loading="lazy" decoding="async">
       <p>Atendimento jurídico em Direito de Trânsito, Direito Digital e Direito Público. </p>
     </div>
     <div class="footer-col footer-links">
@@ -272,6 +271,8 @@ document.addEventListener('keydown',e=>{
 });
 document.querySelectorAll('.menu-link').forEach(l=>l.addEventListener('click',()=>setMenu(false,true)));
 mobileBreakpoint.addEventListener('change',e=>{if(!e.matches)setMenu(false)});
+const primaryContact=document.querySelector('.hero-actions .btn-primary'),stickyContact=document.querySelector('.sticky-cta');
+if(primaryContact&&stickyContact&&'IntersectionObserver' in window){new IntersectionObserver(([entry])=>{stickyContact.classList.toggle('is-redundant',entry.isIntersecting);},{threshold:0.15}).observe(primaryContact);}
 </script>
 
 </body>
