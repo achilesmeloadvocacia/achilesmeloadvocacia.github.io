@@ -8,7 +8,7 @@ permissions:
 jobs:
   browser:
     if: github.ref == 'refs/heads/otimizacao-seo'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -18,7 +18,7 @@ jobs:
       - name: Instalar navegador para testes
         run: |
           python -m pip install playwright==1.52.0
-          python -m playwright install --with-deps chromium
+          python -m playwright install chromium
       - name: Testar páginas e salvar capturas
         run: python tools/homologacao.py
       - name: Salvar relatório e capturas
@@ -30,7 +30,7 @@ jobs:
           retention-days: 7
   lighthouse:
     if: github.ref == 'refs/heads/otimizacao-seo'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4

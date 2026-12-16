@@ -18,3 +18,9 @@
 - `tools/homologacao.py` verifica as 18 URLs do sitemap em quatro resoluções (72 combinações), bloqueia requisições externas e salva capturas e relatório. Nenhum contato real é enviado.
 - Workflow de teste restrito à branch otimizacao-seo, sem permissões de publicação, produz relatórios de navegador e Lighthouse. Confirmar execução e resultados em Actions; a criação do workflow não significa aprovação.
 - Para rodar localmente: `py -m pip install playwright==1.52.0`, `py -m playwright install chromium`, `py tools/homologacao.py`. Capturas e relatório em relatorio-homologacao/. Não adicionar esses arquivos de saída ao site.
+
+## Versão 5 — identidade clara
+- Marfim #FAF8F3, azul-petróleo #203B50, dourado #856526, grafite #25313B, texto secundário #475569. Georgia nos títulos e fontes de sistema no corpo, sem downloads de fontes.
+- Home: serviços antes da biografia, currículo integral preservado, identificação junto à fotografia original, novos ícones SVG, etapa de atendimento, botões claros, sem promessas. Foto sem filtro escuro e com cantos arredondados.
+- O CSS compartilhado aplica a nova identidade às páginas internas. Logo positiva na home, logo original preservada nos arquivos e metadados. A foto original JPEG (~91 KiB) permanece até conversão WebP verificável; não inventar fotografia nem referência a arquivo inexistente.
+- Workflow fixado em Ubuntu 24.04, após falha de suporte do Playwright no Ubuntu 26.04. Testar novamente e conferir capturas. Não publicar antes de aprovação.

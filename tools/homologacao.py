@@ -9,6 +9,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
 from urllib.parse import urlparse
 import json
+import shutil
 import xml.etree.ElementTree as ET
 from playwright.sync_api import sync_playwright
 
@@ -23,7 +24,8 @@ results = []
 failures = []
 try:
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        system_chrome = shutil.which("google-chrome") or shutil.which("chromium")
+        browser = p.chromium.launch(executable_path=system_chrome) if system_chrome else p.chromium.launch()
         for width, height in [(360,780),(390,844),(768,1024),(1440,900)]:
             context = browser.new_context(viewport={"width":width,"height":height}, reduced_motion="reduce")
             page = context.new_page()
@@ -54,7 +56,7 @@ try:
                     if path=="/":
                         if not page.locator(".hero-image").is_visible():
                             row["issues"].append("Fotografia profissional oculta")
-                        if width <= 820:
+                        if width <= 980:
                             page.locator("#menuBtn").click()
                             if not page.locator("#closeMenu").is_visible():
                                 row["issues"].append("Menu não abriu")
