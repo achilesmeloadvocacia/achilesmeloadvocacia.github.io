@@ -1,5 +1,5 @@
 """Homologação local, sem tráfego externo ou envio de mensagens.
-Executar: python -m pip install playwright==1.51.1
+Executar: python -m pip install playwright==1.52.0
 python -m playwright install chromium
 python tools/homologacao.py
 """

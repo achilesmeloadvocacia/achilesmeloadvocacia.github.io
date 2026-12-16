@@ -17,4 +17,4 @@
 - Corrigidos os riscos de menu sobreposto, fotografia oculta no celular, contraste do rodapé e quebras de conteúdo em telas estreitas.
 - `tools/homologacao.py` verifica as 18 URLs do sitemap em quatro resoluções (72 combinações), bloqueia requisições externas e salva capturas e relatório. Nenhum contato real é enviado.
 - Workflow de teste restrito à branch otimizacao-seo, sem permissões de publicação, produz relatórios de navegador e Lighthouse. Confirmar execução e resultados em Actions; a criação do workflow não significa aprovação.
-- Para rodar localmente: `py -m pip install playwright==1.51.1`, `py -m playwright install chromium`, `py tools/homologacao.py`. Capturas e relatório em relatorio-homologacao/. Não adicionar esses arquivos de saída ao site.
+- Para rodar localmente: `py -m pip install playwright==1.52.0`, `py -m playwright install chromium`, `py tools/homologacao.py`. Capturas e relatório em relatorio-homologacao/. Não adicionar esses arquivos de saída ao site.

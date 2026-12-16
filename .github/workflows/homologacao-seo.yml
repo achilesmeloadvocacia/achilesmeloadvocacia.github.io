@@ -17,7 +17,7 @@ jobs:
           python-version: '3.12'
       - name: Instalar navegador para testes
         run: |
-          python -m pip install playwright==1.51.1
+          python -m pip install playwright==1.52.0
           python -m playwright install --with-deps chromium
       - name: Testar páginas e salvar capturas
         run: python tools/homologacao.py
@@ -45,8 +45,11 @@ jobs:
           python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/seo-http.log 2>&1 &
           trap 'kill $!' EXIT
           export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
-          npx --yes lighthouse@12 http://127.0.0.1:8000/ --chrome-flags="--headless --no-sandbox" --output=html --output-path=relatorio-lighthouse/mobile.html --quiet
-          npx --yes lighthouse@12 http://127.0.0.1:8000/ --preset=desktop --chrome-flags="--headless --no-sandbox" --output=html --output-path=relatorio-lighthouse/desktop.html --quiet
+          npx --yes lighthouse@12 http://127.0.0.1:8000/ --chrome-flags="--headless --no-sandbox" --output=html --output=json --output-path=relatorio-lighthouse/mobile --quiet
+          npx --yes lighthouse@12 http://127.0.0.1:8000/ --preset=desktop --chrome-flags="--headless --no-sandbox" --output=html --output=json --output-path=relatorio-lighthouse/desktop --quiet
+      - name: Resumo das pontuações
+        run: |
+          node -e 'const fs=require("fs");for(const f of fs.readdirSync("relatorio-lighthouse").filter(x=>x.endsWith(".json"))){const a=JSON.parse(fs.readFileSync("relatorio-lighthouse/"+f,"utf8"));console.log(f,JSON.stringify(Object.fromEntries(Object.entries(a.categories).map(([k,v])=>[k,Math.round(v.score*100)]))))}'
       - name: Salvar relatórios Lighthouse
         if: always()
         uses: actions/upload-artifact@v4
