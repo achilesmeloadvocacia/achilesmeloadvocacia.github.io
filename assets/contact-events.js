@@ -133,7 +133,7 @@
     .am-analytics-actions button{flex:1 1 130px;min-height:44px;background:#203B50;color:#fff;border:1px solid #203B50;border-radius:8px;padding:10px;font:600 14px/1.25 system-ui,sans-serif;cursor:pointer}
     .am-analytics-preference{background:transparent;color:inherit;text-decoration:underline;font:inherit;border:0;cursor:pointer;padding:4px 8px;min-height:44px}
     .am-analytics-actions button:focus-visible,.am-analytics-preference:focus-visible{outline:3px solid #856526;outline-offset:3px}
-    @media(max-width:980px){.am-analytics-panel.am-above-sticky{bottom:80px}}
+    @media(max-width:520px){.am-analytics-panel.am-above-sticky{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
     @media(max-width:480px){.am-analytics-panel{right:10px;bottom:10px;width:calc(100% - 20px);padding:14px}}
   `;
   document.head.append(style);
@@ -145,7 +145,7 @@
   panel.hidden = true;
   panel.innerHTML = `
     <h2 id="am-analytics-title">Medição de audiência opcional</h2>
-    <p>Se você aceitar, o Google Analytics usará cookies para medir visitas e cliques de contato. Não usamos esses dados para publicidade. Você pode recusar sem perder acesso ao site ou alterar sua escolha a qualquer momento. <a href="/privacidade.html">Política de Privacidade</a>.</p>
+    <p>Se aceitar, o Google Analytics usará cookies para medir visitas e cliques de contato, sem publicidade. Recusar não afeta o acesso. Altere sua escolha no rodapé. <a href="/privacidade.html">Política de Privacidade</a>.</p>
     <div class="am-analytics-actions">
       <button type="button" data-choice="denied">Recusar</button>
       <button type="button" data-choice="granted">Aceitar medição</button>
