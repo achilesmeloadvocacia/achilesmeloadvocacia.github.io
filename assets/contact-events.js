@@ -149,7 +149,7 @@
   panel.hidden = true;
   panel.innerHTML = `
     <h2 id="am-analytics-title">Cookies de medição opcionais</h2>
-    <p>O Google Analytics mede visitas e cliques somente se você aceitar, sem publicidade. Recusar não afeta o acesso. Altere a escolha no rodapé. <a href="/privacidade.html">Política de Privacidade</a>.</p>
+    <p>Medição de visitas e cliques pelo Google Analytics, sem publicidade. Recusar não afeta o acesso. Altere a escolha no rodapé. <a href="/privacidade.html">Política de Privacidade</a>.</p>
     <div class="am-analytics-actions">
       <button type="button" data-choice="denied">Recusar</button>
       <button type="button" data-choice="granted">Aceitar medição</button>

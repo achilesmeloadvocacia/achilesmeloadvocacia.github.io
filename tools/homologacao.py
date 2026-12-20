@@ -56,6 +56,11 @@ try:
                     # Consent must be visible until refused and never load external resources.
                     panel=page.locator('.am-analytics-panel')
                     if panel.is_visible():
+                        if width<=520 and (path=="/" or page.locator('.landing-intro').count()):
+                            head_contact=page.locator('a[data-cta-position="header"][href^="https://wa.me/"]').first
+                            if not head_contact.is_visible(): row["issues"].append("Contato no cabeçalho oculto no primeiro acesso")
+                            elif not head_contact.evaluate("""a=>{const r=a.getBoundingClientRect(), el=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return r.top>=0&&r.bottom<=innerHeight&&(a===el||a.contains(el))}"""):
+                                row["issues"].append("Contato do cabeçalho coberto pelo consentimento")
                         sticky=page.locator('.sticky-cta')
                         if sticky.count() and sticky.is_visible():
                             row["issues"].append("Barra de contato visível sobre consentimento")
