@@ -1,4 +1,4 @@
-/* Optional, first-party consent controls for the official GA4 stream.
+/* V6: optional, first-party consent controls for the official GA4 stream.
  * No Google script, network measurement or Analytics cookies before opt-in.
  */
 (() => {
@@ -118,10 +118,15 @@
           event = "whatsapp_click";
       } catch (_) {}
     }
-    if (event) window.gtag("event", event, { send_to: ID });
+    if (event) {
+      const placements = ["hero", "header", "sticky", "end", "footer", "other"];
+      const placement = placements.includes(a.dataset.ctaPosition) ? a.dataset.ctaPosition : "other";
+      const channel = event === "whatsapp_click" ? "whatsapp" : raw.startsWith("tel:") ? "phone" : "email";
+      window.gtag("event", event, { send_to: ID, cta_position: placement, contact_channel: channel });
+    }
   }, true);
 
-  // Independent styles: neither the existing homepage nor the internal layout is changed.
+  // Compact, non-modal consent. The mobile contact bar hides while this choice is open.
   const style = document.createElement("style");
   style.textContent = `
     .am-analytics-panel{position:fixed;right:16px;bottom:16px;z-index:1001;width:min(420px,calc(100% - 32px));max-height:65vh;overflow:auto;padding:18px;color:#25313B;background:#FAF8F3;border:1px solid #D9DFE3;border-radius:14px;box-shadow:0 6px 30px rgba(32,59,80,.19);font:15px/1.55 system-ui,sans-serif;box-sizing:border-box}
@@ -133,19 +138,18 @@
     .am-analytics-actions button{flex:1 1 130px;min-height:44px;background:#203B50;color:#fff;border:1px solid #203B50;border-radius:8px;padding:10px;font:600 14px/1.25 system-ui,sans-serif;cursor:pointer}
     .am-analytics-preference{background:transparent;color:inherit;text-decoration:underline;font:inherit;border:0;cursor:pointer;padding:4px 8px;min-height:44px}
     .am-analytics-actions button:focus-visible,.am-analytics-preference:focus-visible{outline:3px solid #856526;outline-offset:3px}
-    @media(max-width:520px){.am-analytics-panel.am-above-sticky{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
-    @media(max-width:480px){.am-analytics-panel{right:10px;bottom:10px;width:calc(100% - 20px);padding:14px}}
+    @media(max-width:680px){.am-analytics-panel{right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:calc(100% - 16px);max-height:45vh;padding:12px;font-size:13px;line-height:1.42}.am-analytics-panel h2{font-size:16px;margin-bottom:5px}.am-analytics-panel p{margin-bottom:8px}.am-analytics-actions button{flex:1 1 110px;font-size:13px;padding:8px}}
+    body:has(.am-analytics-panel:not([hidden])) .sticky-cta{display:none!important}
   `;
   document.head.append(style);
 
   const panel = document.createElement("section");
   panel.className = "am-analytics-panel";
-  if (document.querySelector(".sticky-cta")) panel.classList.add("am-above-sticky");
   panel.setAttribute("aria-labelledby", "am-analytics-title");
   panel.hidden = true;
   panel.innerHTML = `
-    <h2 id="am-analytics-title">Medição de audiência opcional</h2>
-    <p>Se aceitar, o Google Analytics usará cookies para medir visitas e cliques de contato, sem publicidade. Recusar não afeta o acesso. Altere sua escolha no rodapé. <a href="/privacidade.html">Política de Privacidade</a>.</p>
+    <h2 id="am-analytics-title">Cookies de medição opcionais</h2>
+    <p>O Google Analytics mede visitas e cliques somente se você aceitar, sem publicidade. Recusar não afeta o acesso. Altere a escolha no rodapé. <a href="/privacidade.html">Política de Privacidade</a>.</p>
     <div class="am-analytics-actions">
       <button type="button" data-choice="denied">Recusar</button>
       <button type="button" data-choice="granted">Aceitar medição</button>

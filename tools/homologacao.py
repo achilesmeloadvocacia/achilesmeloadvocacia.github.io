@@ -26,7 +26,7 @@ try:
     with sync_playwright() as p:
         system_chrome = shutil.which("google-chrome") or shutil.which("chromium")
         browser = p.chromium.launch(executable_path=system_chrome) if system_chrome else p.chromium.launch()
-        for width, height in [(360,780),(390,844),(768,1024),(1440,900)]:
+        for width, height in [(320,568),(360,780),(390,844),(768,1024),(1440,900)]:
             context = browser.new_context(viewport={"width":width,"height":height}, reduced_motion="reduce")
             page = context.new_page()
             outside, broken, errors = [], [], []
@@ -53,6 +53,15 @@ try:
                         row["issues"].append(f"Overflow horizontal: {dims}")
                     if dims["broken"]:
                         row["issues"].append(f"Imagens quebradas: {dims['broken']}")
+                    # Consent must be visible until refused and never load external resources.
+                    panel=page.locator('.am-analytics-panel')
+                    if panel.is_visible():
+                        sticky=page.locator('.sticky-cta')
+                        if sticky.count() and sticky.is_visible():
+                            row["issues"].append("Barra de contato visível sobre consentimento")
+                        if path in ["/","/suspensao-cnh/","/whatsapp/"] and width in [320,390,1440]:
+                            page.screenshot(path=str(OUT/f"{path.strip('/').replace('/','-') or 'home'}-{width}-consent.png"))
+                        page.get_by_role('button',name='Recusar',exact=True).click()
                     if path=="/":
                         if not page.locator(".hero-image").is_visible():
                             row["issues"].append("Fotografia profissional oculta")
@@ -69,10 +78,27 @@ try:
                                 row["issues"].append("Menu não fechou por Escape")
                     if path in ["/","/suspensao-cnh/","/whatsapp/"] and width in [390,1440]:
                         page.screenshot(path=str(OUT/f"{path.strip('/').replace('/','-') or 'home'}-{width}.png"),full_page=True)
-                    # Simula o evento no DOM, sem navegar para telefone/WhatsApp.
+                        page.screenshot(path=str(OUT/f"{path.strip('/').replace('/','-') or 'home'}-{width}-top.png"))
+                    # No opt-in means no event, and no network contact.
                     if page.locator('a[href^="https://wa.me/"]').count():
-                        ok=page.evaluate("""() => {let a=document.querySelector('a[href^="https://wa.me/"]');a.addEventListener('click',e=>e.preventDefault(),{once:true});a.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));return (window.dataLayer||[]).some(x=>x.event==='whatsapp_click')}""")
-                        if not ok: row["issues"].append("Evento WhatsApp não encontrado")
+                        ok=page.evaluate("""() => {let a=document.querySelector('a[href^="https://wa.me/"]');a.addEventListener('click',e=>e.preventDefault(),{once:true});a.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));return (window.dataLayer||[]).length===0}""")
+                        if not ok: row["issues"].append("Medição registrada sem consentimento")
+                    if page.locator('.landing-intro').count():
+                        hero=page.locator('.landing-intro a[data-cta-position="hero"][href^="https://wa.me/"]')
+                        if hero.count()!=1 or not hero.is_visible(): row["issues"].append("CTA inicial ausente")
+                        elif width > 320:
+                            rect=hero.bounding_box()
+                            if not rect or rect['y']+rect['height']>height: row["issues"].append("CTA inicial fora da primeira tela")
+                        if width<=520:
+                            page.evaluate('window.scrollTo(0, Math.max(950, document.querySelector(".landing-intro").offsetHeight + 200))')
+                            page.wait_for_timeout(120)
+                            if not page.locator('.landing-sticky').is_visible(): row["issues"].append("Barra de contato não aparece após rolagem")
+                            page.evaluate('window.scrollTo(0,0)')
+                        if path=="/whatsapp/" and not page.locator('.landing-intro a[href^="tel:"]').is_visible(): row["issues"].append("Alternativa de telefone ausente")
+                    # Recheck width after all load and consent UI work.
+                    if page.evaluate('document.documentElement.scrollWidth-innerWidth')>2: row["issues"].append("Overflow horizontal após consentimento")
+                    # Reset only the local decision so the next page tests first-visit behavior.
+                    page.evaluate('localStorage.removeItem("am_analytics_consent_v1")')
                 except Exception as e:
                     row["issues"].append(str(e))
                 if outside: row["issues"].append("Requisição externa bloqueada: "+str(outside))

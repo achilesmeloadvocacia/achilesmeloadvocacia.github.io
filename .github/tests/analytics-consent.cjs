@@ -38,7 +38,7 @@ function loadPage() {
   return {
     window,head,panel,preference,
     choose(choice){const b=new Element('button');b.dataset.choice=choice;panel.fire('click',{target:b});},
-    click(href){const a=new Element('a');a.setAttribute('href',href);(listeners.click||[]).forEach(f=>f({target:a}));},
+    click(href,position){const a=new Element('a');a.setAttribute('href',href);a.dataset.ctaPosition=position;(listeners.click||[]).forEach(f=>f({target:a}));},
     scriptCount:()=>head.children.filter(x=>x.tagName==='script'&&x.src.includes('googletagmanager')).length,
     commands:()=>JSON.parse(JSON.stringify((window.dataLayer||[]).map(a=>Array.from(a)))),
     storageEvent:()=>events.storage({key:'am_analytics_consent_v1'})
@@ -59,9 +59,9 @@ assert.equal(c.find(a=>a[0]==='set')[1].page_referrer,'https://www.google.com/')
 assert.equal(c.find(a=>a[0]==='consent'&&a[1]==='default')[2].analytics_storage,'denied');
 assert.equal(c.find(a=>a[0]==='consent'&&a[1]==='update')[2].analytics_storage,'granted');
 assert.equal(c.find(a=>a[0]==='consent'&&a[1]==='update')[2].ad_storage,'denied');
-p.click('https://wa.me/5511913473579?text=segredo');p.click('tel:+5511913473579');p.click('mailto:secret@example.com');p.click('/whatsapp/');
+p.click('https://wa.me/5511913473579?text=segredo','hero');p.click('tel:+5511913473579','sticky');p.click('mailto:secret@example.com','untrusted-secret');p.click('/whatsapp/');
 c=p.commands();assert.equal(c.filter(a=>a[0]==='event'&&a[1]==='whatsapp_click').length,1);assert.equal(c.filter(a=>a[0]==='event'&&a[1]==='contact_click').length,2);
-assert(!JSON.stringify(c).includes('segredo'));assert(!JSON.stringify(c).includes('5511913473579'));assert(!JSON.stringify(c).includes('secret@example.com'));assert(!JSON.stringify(c).includes('private'));assert(!JSON.stringify(c).includes('ignored'));
+assert.equal(c.find(x=>x[0]==='event'&&x[1]==='whatsapp_click')[2].cta_position,'hero');assert.equal(c.find(x=>x[0]==='event'&&x[1]==='contact_click')[2].contact_channel,'phone');assert.equal(c.filter(x=>x[0]==='event'&&x[1]==='contact_click')[1][2].cta_position,'other');assert(!JSON.stringify(c).includes('untrusted-secret'));assert(!JSON.stringify(c).includes('segredo'));assert(!JSON.stringify(c).includes('5511913473579'));assert(!JSON.stringify(c).includes('secret@example.com'));assert(!JSON.stringify(c).includes('private'));assert(!JSON.stringify(c).includes('ignored'));
 p.choose('granted');assert.equal(p.scriptCount(),1);
 let sameSite=loadPage();assert.equal(sameSite.scriptCount(),1);
 cookies.set('_ga','dummy');cookies.set('_ga_E02CNZW8HX','dummy');cookies.set('unrelated','keep');
