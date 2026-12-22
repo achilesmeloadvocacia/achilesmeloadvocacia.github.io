@@ -119,7 +119,7 @@
       } catch (_) {}
     }
     if (event) {
-      const placements = ["hero", "header", "sticky", "end", "footer", "other"];
+      const placements = ["hero", "header", "sticky", "middle", "end", "footer", "other"];
       const placement = placements.includes(a.dataset.ctaPosition) ? a.dataset.ctaPosition : "other";
       const channel = event === "whatsapp_click" ? "whatsapp" : raw.startsWith("tel:") ? "phone" : "email";
       window.gtag("event", event, { send_to: ID, cta_position: placement, contact_channel: channel });
@@ -129,7 +129,7 @@
   // Compact, non-modal consent. The mobile contact bar hides while this choice is open.
   const style = document.createElement("style");
   style.textContent = `
-    .am-analytics-panel{position:fixed;right:16px;bottom:16px;z-index:1001;width:min(420px,calc(100% - 32px));max-height:65vh;overflow:auto;padding:18px;color:#25313B;background:#FAF8F3;border:1px solid #D9DFE3;border-radius:14px;box-shadow:0 6px 30px rgba(32,59,80,.19);font:15px/1.55 system-ui,sans-serif;box-sizing:border-box}
+    .am-analytics-panel{position:relative;width:100%;max-width:640px;margin:14px 0;padding:18px;color:#25313B;background:#FAF8F3;border:1px solid #D9DFE3;border-radius:14px;box-shadow:0 6px 30px rgba(32,59,80,.19);font:15px/1.55 system-ui,sans-serif;box-sizing:border-box}
     .am-analytics-panel[hidden]{display:none!important}
     .am-analytics-panel h2{font:600 19px/1.3 Georgia,serif;color:#203B50;margin:0 0 8px}
     .am-analytics-panel p{margin:0 0 12px}
@@ -138,7 +138,7 @@
     .am-analytics-actions button{flex:1 1 130px;min-height:44px;background:#203B50;color:#fff;border:1px solid #203B50;border-radius:8px;padding:10px;font:600 14px/1.25 system-ui,sans-serif;cursor:pointer}
     .am-analytics-preference{background:transparent;color:inherit;text-decoration:underline;font:inherit;border:0;cursor:pointer;padding:4px 8px;min-height:44px}
     .am-analytics-actions button:focus-visible,.am-analytics-preference:focus-visible{outline:3px solid #856526;outline-offset:3px}
-    @media(max-width:680px){.am-analytics-panel{right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:calc(100% - 16px);max-height:45vh;padding:12px;font-size:13px;line-height:1.42}.am-analytics-panel h2{font-size:16px;margin-bottom:5px}.am-analytics-panel p{margin-bottom:8px}.am-analytics-actions button{flex:1 1 110px;font-size:13px;padding:8px}}
+    @media(max-width:680px){.am-analytics-panel{width:100%;padding:12px;font-size:13px;line-height:1.42}.am-analytics-panel h2{font-size:16px;margin-bottom:5px}.am-analytics-panel p{margin-bottom:8px}.am-analytics-actions button{flex:1 1 110px;font-size:13px;padding:8px}}
     body:has(.am-analytics-panel:not([hidden])) .sticky-cta{display:none!important}
   `;
   document.head.append(style);
@@ -155,7 +155,7 @@
       <button type="button" data-choice="granted">Aceitar medição</button>
     </div>
   `;
-  document.body.append(panel);
+  (document.querySelector(".consent-slot") || document.body).append(panel);
   const preference = document.createElement("button");
   preference.type = "button";
   preference.className = "am-analytics-preference";
@@ -171,7 +171,10 @@
   }
   preference.addEventListener("click", () => {
     show(panel.hidden);
-    if (!panel.hidden) panel.querySelector("button").focus({preventScroll:true});
+    if (!panel.hidden) {
+      if (typeof preference.insertAdjacentElement === "function") preference.insertAdjacentElement("afterend", panel);
+      panel.querySelector("button").focus({preventScroll:false});
+    }
   });
 
   panel.addEventListener("click", e => {

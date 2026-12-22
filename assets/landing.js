@@ -1,9 +1,9 @@
-/* V6: keep the mobile contact available without overlapping the cookie choice. */
+/* V7: keep the mobile contact available without overlapping the cookie choice. */
 (() => {
   'use strict';
   const sticky = document.querySelector('.sticky-cta');
   if (!sticky) return;
-  const primary = document.querySelectorAll('[data-cta-position="hero"], .contact [data-cta-position="end"], .contact-box [data-cta-position="end"]');
+  const primary = document.querySelectorAll('[data-cta-position="hero"], [data-cta-position="middle"], .contact [data-cta-position="end"], .contact-box [data-cta-position="end"]');
   // With JS unavailable, the ordinary contact links remain available.
   const media = window.matchMedia('(max-width: 520px)');
   function update() {

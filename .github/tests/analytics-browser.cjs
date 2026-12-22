@@ -8,7 +8,7 @@ const OUT = path.join(REPO, 'qa-analytics');
 const ID = 'G-E02CNZW8HX';
 (async () => {
   mkdirSync(OUT,{recursive:true});
-  const browser = await chromium.launch({headless:true});
+  const browser = await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||undefined});
   try {
     for(const [name,w,h] of [['desktop',1440,900],['mobile',390,844],['mobile-small',320,568]]) {
       const context=await browser.newContext({viewport:{width:w,height:h}});
@@ -39,6 +39,10 @@ const ID = 'G-E02CNZW8HX';
       await panel.waitFor({state:'visible'});
       assert.equal(googleRequests,0);
       assert.equal(await page.locator('script[src*="googletagmanager"]').count(),0);
+      const hero=page.locator('[data-cta-position="hero"][href^="https://wa.me/"]').first();
+      await hero.scrollIntoViewIfNeeded();
+      assert(await hero.evaluate(a=>{const r=a.getBoundingClientRect(), el=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return a===el||a.contains(el)}),"hero CTA not covered");
+      await panel.scrollIntoViewIfNeeded();
       const rect=await panel.boundingBox();
       for(const button of [refuse,accept]){
         const b=await button.boundingBox();
@@ -81,10 +85,11 @@ const ID = 'G-E02CNZW8HX';
       assert(!await panel.isVisible());
       await page.goto(ROOT+'/privacidade.html'); assert(await prefs.isVisible()); assert.equal(googleRequests,1);
       await page.goto(ROOT+'/suspensao-cnh/');assert(await prefs.isVisible());
+      assert.equal(await page.locator('[data-cta-position="middle"][href^="https://wa.me/"]').count(),1);
       await prefs.click();await panel.waitFor({state:'visible'});await page.screenshot({path:path.join(OUT,name+'-internal-consent.png')});
       assert.deepEqual(errors,[]);
       assert.deepEqual(unexpected,[]);
-      console.log('PASS',name,'consent fits viewport; buttons visible; CTA preserved; no requests on denial; one script on grant; sanitized events; withdrawal; privacy/internal page.');
+      console.log('PASS',name,'inline consent fits viewport; buttons visible; CTA preserved; no requests on denial; one script on grant; sanitized events; withdrawal; privacy/internal page.');
       await context.close();
     }
   } finally {await browser.close();}

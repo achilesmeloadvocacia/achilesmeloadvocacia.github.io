@@ -67,6 +67,8 @@ try:
                         if path in ["/","/suspensao-cnh/","/whatsapp/"] and width in [320,390,1440]:
                             page.screenshot(path=str(OUT/f"{path.strip('/').replace('/','-') or 'home'}-{width}-consent.png"))
                         page.get_by_role('button',name='Recusar',exact=True).click()
+                        page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
+                        page.wait_for_timeout(100)
                     if path=="/":
                         if not page.locator(".hero-image").is_visible():
                             row["issues"].append("Fotografia profissional oculta")
@@ -95,10 +97,10 @@ try:
                             rect=hero.bounding_box()
                             if not rect or rect['y']+rect['height']>height: row["issues"].append("CTA inicial fora da primeira tela")
                         if width<=520:
-                            page.evaluate('window.scrollTo(0, Math.max(950, document.querySelector(".landing-intro").offsetHeight + 200))')
+                            page.evaluate('window.scrollTo({top:document.querySelector(".legal-content").offsetTop+100,behavior:"instant"})')
                             page.wait_for_timeout(120)
                             if not page.locator('.landing-sticky').is_visible(): row["issues"].append("Barra de contato não aparece após rolagem")
-                            page.evaluate('window.scrollTo(0,0)')
+                            page.evaluate('window.scrollTo({top:0,behavior:"instant"})')
                         if path=="/whatsapp/" and not page.locator('.landing-intro a[href^="tel:"]').is_visible(): row["issues"].append("Alternativa de telefone ausente")
                     # Recheck width after all load and consent UI work.
                     if page.evaluate('document.documentElement.scrollWidth-innerWidth')>2: row["issues"].append("Overflow horizontal após consentimento")
