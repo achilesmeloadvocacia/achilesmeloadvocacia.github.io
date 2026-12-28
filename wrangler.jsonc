@@ -1,0 +1,9 @@
+{
+  "name": "achilesmeloadvocacia-github-io",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  }
+}
