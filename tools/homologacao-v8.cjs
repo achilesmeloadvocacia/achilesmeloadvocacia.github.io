@@ -2,7 +2,7 @@ const fs=require('fs'),path=require('path'),http=require('http'),{chromium}=requ
 const root=path.resolve(__dirname,'..');const out=path.join(root,'qa-v8');fs.mkdirSync(out,{recursive:true});
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.png':'image/png','.woff':'font/woff','.xml':'application/xml'};
 const server=http.createServer((req,res)=>{try{let p=path.join(root,decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(fs.existsSync(p)&&fs.statSync(p).isDirectory())p=path.join(p,'index.html');if(!p.startsWith(root)||!fs.existsSync(p)){res.writeHead(404);res.end('404');return;}res.setHeader('Content-Type',mime[path.extname(p)]||'application/octet-stream');res.end(fs.readFileSync(p))}catch(e){res.writeHead(500);res.end(e.message)}});
-const paths=[...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<loc>https:\/\/achilesmeloadvocacia\.github\.io(.*?)<\/loc>/g)].map(m=>m[1]||'/');
+const paths=[...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<loc>https:\/\/achilesmelo\.adv\.br(.*?)<\/loc>/g)].map(m=>m[1]||'/');
 const special=['/','/suspensao-cnh/','/whatsapp/','/golpe-pix/','/recursos-multas/','/veiculo-nao-transferido/','/artigos/','/artigos/notificacao-suspensao/','/transito/','/instagram-bloqueado/'];
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));let base='http://127.0.0.1:'+server.address().port;
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined,headless:true});

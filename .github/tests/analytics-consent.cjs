@@ -2,7 +2,7 @@ const vm = require('node:vm');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const code = fs.readFileSync(__dirname + '/../../assets/contact-events.js', 'utf8');
-const origin = 'https://achilesmeloadvocacia.github.io';
+const origin = 'https://achilesmelo.adv.br';
 const storage = new Map(), cookies = new Map();
 let reloads = 0;
 class Element {
@@ -29,7 +29,7 @@ function loadPage() {
   Object.defineProperty(document,'cookie',{get:()=>[...cookies].map(x=>x.join('=')).join('; '),set:s=>{if(s.includes('Max-Age=0'))cookies.delete(s.split('=')[0]);}});
   const events={};
   const window={addEventListener(k,fn){events[k]=fn}};
-  const location={origin,hostname:'achilesmeloadvocacia.github.io',href:origin+'/suspensao-cnh/?do_not_send=private#hash',reload(){reloads++}};
+  const location={origin,hostname:'achilesmelo.adv.br',href:origin+'/suspensao-cnh/?do_not_send=private#hash',reload(){reloads++}};
   const localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
   const context={window,document,location,Element,URL,localStorage,Date};
   vm.runInNewContext(code,context);
