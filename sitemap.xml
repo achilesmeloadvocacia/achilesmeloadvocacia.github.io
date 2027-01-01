@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://achilesmelo.adv.br/</loc></url>
-  <url><loc>https://achilesmelo.adv.br/transito/</loc></url>
+  <url><loc>https://achilesmelo.adv.br/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://achilesmelo.adv.br/transito/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://achilesmelo.adv.br/suspensao-cnh/</loc></url>
   <url><loc>https://achilesmelo.adv.br/cassacao-cnh/</loc></url>
   <url><loc>https://achilesmelo.adv.br/recursos-multas/</loc></url>
@@ -12,10 +12,11 @@
   <url><loc>https://achilesmelo.adv.br/instagram-bloqueado/</loc></url>
   <url><loc>https://achilesmelo.adv.br/golpe-pix/</loc></url>
   <url><loc>https://achilesmelo.adv.br/direito-digital/</loc></url>
-  <url><loc>https://achilesmelo.adv.br/artigos/</loc></url>
+  <url><loc>https://achilesmelo.adv.br/artigos/</loc><lastmod>2027-01-01</lastmod></url>
   <url><loc>https://achilesmelo.adv.br/privacidade.html</loc></url>
   <url><loc>https://achilesmelo.adv.br/aviso-legal.html</loc></url>
   <url><loc>https://achilesmelo.adv.br/artigos/notificacao-suspensao/</loc></url>
   <url><loc>https://achilesmelo.adv.br/artigos/recurso-jari-indeferido/</loc></url>
   <url><loc>https://achilesmelo.adv.br/artigos/whatsapp-business-bloqueado/</loc></url>
+  <url><loc>https://achilesmelo.adv.br/artigos/multa-estacionamento-regulamentado/</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>
